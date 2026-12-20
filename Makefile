@@ -1,7 +1,7 @@
 lang = zh-hans en
 latexmk = latexmk -cd -xelatex -synctex=1 -interaction=nonstopmode -file-line-error -halt-on-error -outdir=out -time
-filter = python filter.py -l DEBUG
-texgen = python tex-gen.py -l DEBUG
+filter = uv run --locked filter.py -l DEBUG
+texgen = uv run --locked tex-gen.py -l DEBUG
 
 all: gentex pdf
 .PHONY: gentex pdf $(lang) clean

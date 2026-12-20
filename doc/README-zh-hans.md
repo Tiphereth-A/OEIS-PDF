@@ -10,6 +10,8 @@
 
 ## 基本使用
 
+请安装 [uv](https://docs.astral.sh/uv/)、GNU Make 和包含 `latexmk` 与 XeLaTeX 的 TeX 发行版。Makefile 通过 `uv run --locked` 自动配置 Python 3.10 或更高版本的环境，并根据 `uv.lock` 安装依赖。若需提前准备环境，可在仓库根目录运行 `uv sync --locked`。
+
 1. 将需要用于生成的数列内容以 JSON 格式存放于 `data\detail` 文件夹中。文件名称为数列 ID，内容格式与 OEIS 网站提供的 JSON 相同。
 
     例如：若需在最终生成的文档中包含 ID 为 [A000004](https://oeis.org/A000004) 和 [A000108](https://oeis.org/A000108) 的数列，则分别在 `data\detail\A000004.json`、`data\detail\A000108.json` 中放入 <https://oeis.org/search?q=id:A000004&fmt=json>、<https://oeis.org/search?q=id:A000108&fmt=json> 里的相应内容。即
@@ -48,9 +50,9 @@
 
 ## 进阶使用
 
-本仓库中包含如下 Python 脚本：
+`filter.py` 用于筛选数列数据，`tex-gen.py` 用于生成 `tex/oeis.tex`。运行以下命令可查看各脚本的子命令和选项。
 
--   `filter.py`: 用于筛选符合要求的结果。
--   `tex_gen.py`: 用于生成编译文档时需要的 `oeis.tex` 文件。
-
-所有的脚本都可通过 `--help` 查询具体使用方法。
+```sh
+uv run --locked filter.py --help
+uv run --locked tex-gen.py --help
+```

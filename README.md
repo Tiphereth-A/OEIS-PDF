@@ -10,6 +10,8 @@ Demo: <https://github.com/Tiphereth-A/OEIS-PDF/releases>
 
 ## Basic usage
 
+Install [uv](https://docs.astral.sh/uv/), GNU Make, and a TeX distribution with `latexmk` and XeLaTeX. The Makefile uses `uv run --locked` to set up Python 3.10 or later and install the dependencies from `uv.lock`. To prepare the environment in advance, run `uv sync --locked` from the repository root.
+
 1. List the content to be included in the documents in JSON format in the `data\detail` folder. The file name is ID of the sequence, and the content format is the same as JSON provided on the OEIS website.
 
     For example: If you want to include content with ID [A000004](https://oeis.org/A000004) and [A000108](https://oeis.org/A000108), then you should move the corresponding contents from <https://oeis.org/search?q=id:A000004&fmt=json> and <https://oeis.org/search?q=id:A000108&fmt=json> to `data\detail\A000004.json` and `data\detail\A000108.json` respectively, i.e.
@@ -48,9 +50,9 @@ Demo: <https://github.com/Tiphereth-A/OEIS-PDF/releases>
 
 ## Advanced usage
 
-This repository contains the following Python scripts:
+`filter.py` filters the sequence data and `tex-gen.py` generates `tex/oeis.tex`. Run either script with `--help` to see its commands and options.
 
--   `filter.py`: Filter the results under given restrictions.
--   `tex_gen.py`: Generate `oeis.tex`, which is needed in PDF documents compiling process.
-
-All scripts are available via `--help` for details.
+```sh
+uv run --locked filter.py --help
+uv run --locked tex-gen.py --help
+```
