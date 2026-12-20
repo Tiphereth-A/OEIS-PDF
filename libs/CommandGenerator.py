@@ -3,7 +3,7 @@ import re
 RE_BRACKET_NEEDS_LSTRIP = re.compile(r'\s+([(\[{])')
 RE_BRACKET_NEEDS_RSTRIP = re.compile(r'([)\]}])\s+')
 RE_RELATION = re.compile(r'\s*([<>:!=]=|=|<|>)\s*')
-RE_FORMULA_AN = re.compile(r'^(?:empirical: )a\s*\(\s*n\s*\)\s*=\s*', flags=re.IGNORECASE)
+RE_FORMULA_AN = re.compile(r'^(?:empirical:\s*)?a\s*\(\s*n\s*\)\s*=\s*', flags=re.IGNORECASE)
 RE_FORMULA_REC = re.compile(r'^recurrence:?\s*', flags=re.IGNORECASE)
 RE_FORMULA_GF = re.compile(r'^g\.f\.\s*:?\s*', flags=re.IGNORECASE)
 RE_FORMULA_EGF = re.compile(r'^e\.g\.f\.\s*:?\s*', flags=re.IGNORECASE)
@@ -23,21 +23,15 @@ class CommandGenerator:
         self.offset: str = seq_detail.get('offset', '')
         self.name: str = seq_detail.get('name', '')
 
-        __data: list[int] = [int(i) for i in seq_detail['data'].split(',')]
-        self.cnt0: int = __data.index(
-            next(filter(lambda x: x > 0, __data), __data[-1]))
-        if __data[self.cnt0] == 0:
-            self.cnt0 = len(__data)
-        __data = __data[self.cnt0:]
-        if __data:
-            self.cnt1: int = __data.index(
-                next(filter(lambda x: x > 1, __data), __data[-1]))
-            if __data[self.cnt1] == 1:
-                self.cnt1 = len(__data)
-            self.data: list[int] = __data[self.cnt1:]
-        else:
-            self.cnt1: int = 0
-            self.data: list[int] = []
+        terms = [int(i) for i in seq_detail['data'].split(',')]
+        self.cnt0 = 0
+        while self.cnt0 < len(terms) and terms[self.cnt0] == 0:
+            self.cnt0 += 1
+        start = self.cnt0
+        while start < len(terms) and terms[start] == 1:
+            start += 1
+        self.cnt1 = start - self.cnt0
+        self.data = terms[start:]
 
         self.formula: list[str] = []
         self.formula_an: list[str] = []

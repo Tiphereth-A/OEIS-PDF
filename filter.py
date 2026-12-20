@@ -8,7 +8,6 @@ import re
 import click
 import coloredlogs
 from libs.decorator import withlog
-from libs.predicate import *
 
 
 @click.group()
@@ -40,22 +39,33 @@ def cli(level: str):
 RE_OEIS_ID = re.compile(r'A\d+')
 
 
+def read_result(filename):
+    with open(filename, encoding='utf-8-sig') as source:
+        return json.load(source)
+
+
+def write_result(filename, result):
+    with click.open_file(filename, 'w', encoding='utf-8', atomic=True) as output:
+        json.dump(result, output)
+
+
 @cli.command('clean')
-@click.argument('folder', type=click.Path(exists=True), default='data/detail')
+@click.argument('folder', type=click.Path(exists=True, file_okay=False), default='data/detail')
 def _filter_results(folder):
     """Filter results
 
     Remove all sequences with no valid formula"""
 
     def check(_single_result: dict) -> bool:
-        return 'formula' in _single_result.keys() and 'data' in _single_result.keys()
+        return bool(_single_result.get('formula') and _single_result.get('data'))
 
     @withlog
     def filter_results(_result_folder: str, **kwargs):
         logger = kwargs.get('logger')
 
         __remove_cnt, __clean_cnt, __total_cnt = 0, 0, sum(
-            len(filenames) for _, __, filenames in os.walk(_result_folder))
+            name.endswith('.json') for _, _, filenames in os.walk(_result_folder)
+            for name in filenames)
         __flag: bool = True
 
         while __flag:
@@ -69,7 +79,7 @@ def _filter_results(folder):
                 for name in filter(lambda x: x.endswith('.json'), filenames):
                     filename = os.path.join(dir_path, name)
                     logger.debug(f'reading {filename}')
-                    now_json: dict = json.load(open(filename, 'r'))
+                    now_json = read_result(filename)
                     if not check(now_json):
                         logger.debug(
                             f'remove {filename} because of failing check')
@@ -100,7 +110,7 @@ def _filter_results(folder):
                             if now_json['formula'] != new_formulas:
                                 __clean_cnt += 1
                                 now_json['formula'] = new_formulas
-                                json.dump(now_json, open(filename, 'w'))
+                                write_result(filename, now_json)
                         else:
                             logger.debug(
                                 f'remove {filename} because of no valid formula')
@@ -115,7 +125,7 @@ def _filter_results(folder):
 
 
 @cli.command('rmbad')
-@click.argument('folder', type=click.Path(exists=True), default='data/detail')
+@click.argument('folder', type=click.Path(exists=True, file_okay=False), default='data/detail')
 def _remove_bad_results(folder):
     """Remove bad results"""
 
@@ -129,11 +139,12 @@ def _remove_bad_results(folder):
                 filename = os.path.join(dir_path, name)
                 __total_cnt += 1
                 try:
-                    if not os.path.getsize(filename):
-                        raise Exception(f'Empty file: {filename}')
-                    if json.load(open(filename, 'r'))['number'] != int(name.removeprefix('A').removesuffix('.json')):
-                        raise Exception('Invalid result')
-                except Exception as e:
+                    result = read_result(filename)
+                    number = int(name.removeprefix('A').removesuffix('.json'))
+                    valid = isinstance(result, dict) and result.get('number') == number
+                except ValueError:
+                    valid = False
+                if not valid:
                     os.remove(filename)
                     __remove_cnt += 1
         logger.info(f'{__remove_cnt} / {__total_cnt} bad result(s) removed')
@@ -143,7 +154,7 @@ def _remove_bad_results(folder):
 
 @cli.command('reduce')
 @click.option('-k', '--key', required=True, multiple=True, help='Key which will be removed')
-@click.argument('folder', type=click.Path(exists=True), default='data/detail')
+@click.argument('folder', type=click.Path(exists=True, file_okay=False), default='data/detail')
 def _reduce_results(key: tuple[str, ...], folder):
     """Remove some keys in results"""
 
@@ -154,8 +165,8 @@ def _reduce_results(key: tuple[str, ...], folder):
         for dir_path, _, filenames in os.walk(_result_folder):
             for name in filter(lambda x: x.endswith('.json'), filenames):
                 filename = os.path.join(dir_path, name)
-                json.dump(dict([(k, v) for k, v in json.load(open(filename, 'r')).items() if k not in _key_removed]),
-                          open(filename, 'w'))
+                result = read_result(filename)
+                write_result(filename, {k: v for k, v in result.items() if k not in _key_removed})
 
     reduce_results(set(key), click.format_filename(folder))
 

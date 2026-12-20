@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 import json
-import os
+from pathlib import Path
 
 import click
 import coloredlogs
@@ -37,22 +37,25 @@ def cli(level: str):
 
 
 @cli.command('gen')
-@click.option('-o', '--out', type=click.Path(exists=True), default='tex', help='Output folder, default "tex"')
-@click.argument('data', default='data/detail', type=click.Path(exists=True))
+@click.option('-o', '--out', type=click.Path(exists=True, file_okay=False, path_type=Path),
+              default='tex', help='Output folder, default "tex"')
+@click.argument('data', default='data/detail', type=click.Path(exists=True, file_okay=False, path_type=Path))
 def _gen_tex_commands(out, data):
     """Generate LaTeX commands"""
 
     @withlog
-    def gen_tex_commands(_out_folder: str, _data_folder: str, **kwargs):
-        logger = kwargs.get('logger')
+    def gen_tex_commands(_out_folder: Path, _data_folder: Path, **kwargs):
+        commands = []
+        for path in _data_folder.rglob('*.json'):
+            if path.is_file():
+                with path.open(encoding='utf-8-sig') as source:
+                    commands.append(CommandGenerator(path.stem, json.load(source)))
 
-        with open(os.path.join(_out_folder, 'oeis.tex'), 'w') as f_out:
-            for dir_path, _, filenames in os.walk(_data_folder):
-                l: list = sorted(CommandGenerator(*i) for i in [(name.removesuffix('.json'), json.load(open(
-                    os.path.join(dir_path, name), 'r'))) for name in filter(lambda x: x.endswith('.json'), filenames)])
-            f_out.writelines(i.str_tex() + '\n\n' for i in l)
+        commands.sort()
+        with click.open_file(_out_folder / 'oeis.tex', 'w', encoding='utf-8', atomic=True) as output:
+            output.writelines(command.str_tex() + '\n\n' for command in commands)
 
-    gen_tex_commands(click.format_filename(out), click.format_filename(data))
+    gen_tex_commands(out, data)
 
 
 if __name__ == '__main__':

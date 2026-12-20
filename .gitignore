@@ -510,7 +510,8 @@ TSWLatexianTemp*
 
 # Custom
 
-/_deprecated/
+.vscode/
+_deprecated/
 _gen/
 data/
 
