@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Indeks}
+\oeistranslationwarning{Peringatan}{Panduan ini diterjemahkan secara otomatis dan mungkin mengandung kesalahan.}
+
+Dokumen ini memuat sejumlah barisan pilihan dari \oeissource{}.
+
+\paragraph{Pengurutan}
+Hapus deretan nol di awal barisan asli untuk memperoleh \(a\). Kemudian hapus deretan angka satu di awal \(a\) untuk memperoleh \(b\). Bandingkan kunci pengurutan sesuai urutan berikut.
+
+\oeiskeys
+    {Barisan \(b\) dalam urutan leksikografis}
+    {\(c_1\), banyaknya angka satu di awal \(a\)}
+    {\(c_0\), banyaknya nol di awal barisan asli}
+    {Nomor OEIS (kolom \texttt{number} dalam JSON, bukan \texttt{id})}
+
+Pada setiap langkah, berhenti menghitung saat menemukan nilai pertama yang berbeda.
+\oeisexamples
+
+\paragraph{Format entri}
+\oeisformat{Nomor OEIS}{Ofset}{Deskripsi}{Rumus}
+
+Jika \(c_0\) atau \(c_1\) bernilai nol, posisinya dibiarkan kosong. Jika keduanya nol, kurung kurawal beserta isinya dihilangkan.
+
+Suku yang sama dan berurutan dalam \(b\) dikelompokkan. Hanya 10 kelompok pertama yang ditampilkan. Angka setelah titik dua menunjukkan banyaknya suku dalam kelompok.
+
+\oeiscompression
+
+Simbol berikut menggantikan ungkapan yang sering muncul di awal rumus.
+\oeisformulas
+
+\oeiscredits
+    {Skrip pembuatan dokumen}
+    {Hak cipta entri dimiliki oleh \oeismark{}. Harap patuhi hukum yang berlaku.}
+    {Dokumen hukum \oeismark{}}
+    {Barisan}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Register}
+\oeistranslationwarning{Hinweis}{Diese Anleitung wurde maschinell übersetzt und kann Fehler enthalten.}
+
+Dieses Dokument enthält eine Auswahl von Folgen aus \oeissource.
+
+\paragraph{Sortierung}
+Entfernt man die führenden Nullen der ursprünglichen Folge, erhält man \(a\). Entfernt man dann die führenden Einsen von \(a\), erhält man \(b\). Die Kriterien gelten in der angegebenen Reihenfolge.
+
+\oeiskeys
+    {die Folge \(b\) in lexikografischer Reihenfolge}
+    {\(c_1\), die Anzahl der führenden Einsen in \(a\)}
+    {\(c_0\), die Anzahl der führenden Nullen in der ursprünglichen Folge}
+    {die OEIS-Nummer (das JSON-Feld \texttt{number}, nicht \texttt{id})}
+
+Bei jedem Schritt zählt man vom Anfang der Folge bis zum ersten abweichenden Wert.
+\oeisexamples
+
+\paragraph{Aufbau eines Eintrags}
+\oeisformat{OEIS-Nr.}{Offset}{Beschreibung}{Formel}
+
+Ist \(c_0\) oder \(c_1\) gleich \(0\), bleibt die entsprechende Stelle leer. Sind beide gleich \(0\), entfallen die geschweiften Klammern samt Inhalt.
+
+Aufeinanderfolgende gleiche Werte in \(b\) bilden eine Gruppe. Nur die ersten 10 Gruppen werden angezeigt. Die Zahl nach dem Doppelpunkt gibt die Länge der Gruppe an.
+
+\oeiscompression
+
+Am Anfang einer Formel ersetzen die folgenden Zeichen häufige Ausdrücke.
+\oeisformulas
+
+\oeiscredits
+    {Skripte zur Erstellung}
+    {\textbf{Urheberrecht} Die Rechte an den Einträgen liegen bei \oeismark. Bitte beachten Sie die geltenden Gesetze.}
+    {Rechtliche Hinweise der \oeismark}
+    {Zahlenfolgen}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

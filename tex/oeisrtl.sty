@@ -1,0 +1,29 @@
+\ProvidesPackage{oeisrtl}[2026/12/20 Right-to-left reading guides for OEIS-PDF]
+
+% bidi resets the book index. Retain the multicolumn index from imakeidx.
+\let\oeis@index\theindex
+\let\oeis@endindex\endtheindex
+\RequirePackage{bidi}
+\let\theindex\oeis@index
+\let\endtheindex\oeis@endindex
+
+% Right-align only the heading. The sequence numbers still read left to right.
+\newcommand{\oeis@indextitle}[1]{\chapter*{\raggedleft #1}}
+\indexsetup{level=\oeis@indextitle}
+
+\newenvironment{oeisrtlguide}[1]{%
+    \begin{oeisguide}{\RLE{#1}}
+    \begin{RTL}
+    \raggedleft
+    \@rightskip\z@
+}{%
+    \end{RTL}
+    \end{oeisguide}
+}
+
+% The sequence data and its notation keep their original direction.
+\renewcommand{\oeisltr}[1]{\LRE{#1}}
+\let\oeis@format\oeisformat
+\renewcommand{\oeisformat}[4]{%
+    \LRE{\oeis@format{\RLE{#1}}{\RLE{#2}}{\RLE{#3}}{\RLE{#4}}}%
+}

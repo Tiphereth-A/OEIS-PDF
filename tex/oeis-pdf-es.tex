@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Índice}
+\oeistranslationwarning{Aviso}{Esta guía se ha traducido automáticamente y puede contener errores.}
+
+Este documento reúne una selección de sucesiones de \oeissource.
+
+\paragraph{Orden de las sucesiones}
+Al eliminar los ceros iniciales de la sucesión original se obtiene \(a\). Al eliminar los unos iniciales de \(a\) se obtiene \(b\). Los criterios se aplican en el orden indicado.
+
+\oeiskeys
+    {La sucesión \(b\), en orden lexicográfico}
+    {\(c_1\), la cantidad de unos iniciales de \(a\)}
+    {\(c_0\), la cantidad de ceros iniciales de la sucesión original}
+    {El número de la OEIS (el campo \texttt{number} del JSON, distinto de \texttt{id})}
+
+En cada paso se cuentan los términos desde el inicio hasta encontrar el primer valor distinto.
+\oeisexamples
+
+\paragraph{Formato}
+\oeisformat{N.º OEIS}{Desplazamiento}{Descripción}{Fórmula}
+
+Si \(c_0\) o \(c_1\) vale \(0\), su posición se deja en blanco. Si ambos valen \(0\), se omiten las llaves y su contenido.
+
+Los términos iguales consecutivos de \(b\) se agrupan y solo se muestran los primeros 10 grupos. El número que sigue a los dos puntos indica cuántos términos hay en el grupo.
+
+\oeiscompression
+
+Los siguientes símbolos sustituyen expresiones frecuentes al principio de las fórmulas.
+\oeisformulas
+
+\oeiscredits
+    {Scripts de generación}
+    {\textbf{Derechos de autor} Los derechos sobre las entradas pertenecen a la \oeismark. Respete la legislación aplicable.}
+    {Documentos legales de la \oeismark}
+    {Sucesiones}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

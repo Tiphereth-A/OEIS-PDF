@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Indice delle successioni}
+\oeistranslationwarning{Avvertenza}{Questa guida è stata tradotta automaticamente e può contenere errori.}
+
+Questo documento raccoglie una selezione di successioni tratte da \oeissource.
+
+\paragraph{Ordinamento}
+Si eliminano gli zeri iniziali della successione originale per ottenere \(a\). Si eliminano poi gli \(1\) iniziali di \(a\) per ottenere \(b\). I criteri di ordinamento si applicano nell’ordine indicato.
+
+\oeiskeys
+    {La successione \(b\), in ordine lessicografico}
+    {\(c_1\), il numero di \(1\) iniziali di \(a\)}
+    {\(c_0\), il numero di zeri iniziali della successione originale}
+    {Il numero OEIS (il campo \texttt{number} del file JSON, distinto da \texttt{id})}
+
+A ogni passaggio si contano i termini uguali a partire dal primo, fino a incontrare un valore diverso.
+\oeisexamples
+
+\paragraph{Formato delle voci}
+\oeisformat{ID OEIS}{Offset}{Descrizione}{Formula}
+
+Se \(c_0\) o \(c_1\) vale \(0\), la posizione corrispondente resta vuota. Se entrambi valgono \(0\), si omettono le parentesi graffe e il loro contenuto.
+
+Si raggruppano i termini consecutivi uguali di \(b\) e si riportano solo i primi 10 gruppi. Il numero dopo i due punti indica quanti termini contiene il gruppo.
+
+\oeiscompression
+
+I simboli seguenti sostituiscono le espressioni più comuni all’inizio delle formule.
+\oeisformulas
+
+\oeiscredits
+    {Script di generazione}
+    {\textbf{Diritto d’autore} I diritti sulle voci appartengono all’\oeismark. Si prega di rispettare le leggi vigenti.}
+    {Documenti legali dell’\oeismark}
+    {Successioni}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

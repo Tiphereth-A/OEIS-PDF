@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Register}
+\oeistranslationwarning{Merk}{Denne rettleiinga er maskinomsett og kan innehalde feil.}
+
+Dette dokumentet inneheld eit utval av følgjer frå \oeissource.
+
+\paragraph{Sortering}
+Fjern nullane i starten av den opphavlege følgja for å få \(a\). Fjern deretter eittala i starten av \(a\) for å få \(b\). Samanlikn sorteringsnøklane i denne rekkjefølgja.
+
+\oeiskeys
+    {Følgja \(b\) i leksikografisk rekkjefølgje}
+    {\(c_1\), talet på eittal i starten av \(a\)}
+    {\(c_0\), talet på nullar i starten av den opphavlege følgja}
+    {OEIS-nummeret (JSON-feltet \texttt{number}, ikkje \texttt{id})}
+
+Stopp teljinga ved den første avvikande verdien i kvart steg.
+\oeisexamples
+
+\paragraph{Format på oppføringa}
+\oeisformat{OEIS-nr.}{Forskyving}{Skildring}{Formel}
+
+Er \(c_0\) eller \(c_1\) null, står plassen tom. Er begge null, fell krøllparentesane og innhaldet bort.
+
+Like ledd som står etter kvarandre i \(b\), blir samla i grupper. Berre dei første 10 gruppene er med. Talet etter kolon viser kor mange ledd gruppa har.
+
+\oeiscompression
+
+Desse symbola erstattar vanlege uttrykk i starten av formlar.
+\oeisformulas
+
+\oeiscredits
+    {Skript for å lage dokumentet}
+    {Opphavsretten til oppføringane tilhøyrer \oeismark{}. Følg gjeldande lovverk.}
+    {Juridiske dokument frå \oeismark{}}
+    {Talfølgjer}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

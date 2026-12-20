@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Índice de sequências}
+\oeistranslationwarning{Atenção}{Este guia foi traduzido por máquina e pode conter erros.}
+
+Este documento reúne uma seleção de sequências de \oeissource.
+
+\paragraph{Ordenação}
+Remova os zeros iniciais da sequência original para obter \(a\). Em seguida, remova os números \(1\) no início de \(a\) para obter \(b\). Compare as sequências pelos critérios abaixo, na ordem indicada.
+
+\oeiskeys
+    {A sequência \(b\), em ordem lexicográfica}
+    {\(c_1\), a quantidade de termos iguais a \(1\) no início de \(a\)}
+    {\(c_0\), a quantidade de zeros no início da sequência original}
+    {O número da OEIS (o campo \texttt{number} do arquivo JSON, distinto de \texttt{id})}
+
+Em cada etapa, conte os termos a partir do primeiro e pare ao encontrar um valor diferente.
+\oeisexamples
+
+\paragraph{Formato}
+\oeisformat{ID OEIS}{Deslocamento}{Descrição}{Fórmula}
+
+Se \(c_0\) ou \(c_1\) for \(0\), a posição correspondente fica em branco. Se ambos forem \(0\), omitem-se as chaves e seu conteúdo.
+
+Os termos consecutivos de mesmo valor em \(b\) formam um grupo. Apenas os 10 primeiros grupos são exibidos. O número após os dois-pontos indica a quantidade de termos no grupo.
+
+\oeiscompression
+
+Os símbolos a seguir substituem expressões frequentes no início das fórmulas.
+\oeisformulas
+
+\oeiscredits
+    {Scripts de geração}
+    {\textbf{Direitos autorais} Os direitos autorais dos verbetes pertencem à \oeismark. Respeite a legislação aplicável.}
+    {Documentos legais da \oeismark}
+    {Sequências}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

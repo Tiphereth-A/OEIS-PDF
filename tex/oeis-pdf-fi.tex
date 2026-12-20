@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Hakemisto}
+\oeistranslationwarning{Huomautus}{Tämä opas on konekäännös ja voi sisältää virheitä.}
+
+Tähän asiakirjaan on koottu lukujonoja teoksesta \oeissource.
+
+\paragraph{Lajittelu}
+Kun alkuperäisen jonon alusta poistetaan nollat, saadaan jono \(a\). Kun jonon \(a\) alusta poistetaan ykköset, saadaan jono \(b\). Lajittelussa käytetään seuraavia avaimia tässä järjestyksessä.
+
+\oeiskeys
+    {Jono \(b\) leksikografisessa järjestyksessä}
+    {\(c_1\) eli ykkösten määrä jonon \(a\) alussa}
+    {\(c_0\) eli nollien määrä alkuperäisen jonon alussa}
+    {OEIS-numero (JSON-tiedoston kenttä \texttt{number}, ei \texttt{id})}
+
+Laskeminen päättyy kummassakin vaiheessa ensimmäiseen poikkeavaan arvoon.
+\oeisexamples
+
+\paragraph{Tietueen muoto}
+\oeisformat{OEIS-numero}{Siirtymä}{Kuvaus}{Kaava}
+
+Jos \(c_0\) tai \(c_1\) on nolla, sen paikka jää tyhjäksi. Jos molemmat ovat nollia, aaltosulkeet sisältöineen jäävät pois.
+
+Jonon \(b\) peräkkäiset samat luvut muodostavat ryhmän. Vain 10 ensimmäistä ryhmää näytetään. Kaksoispisteen jälkeinen luku kertoo ryhmän koon.
+
+\oeiscompression
+
+Seuraavat symbolit korvaavat kaavojen alussa usein esiintyvät ilmaukset.
+\oeisformulas
+
+\oeiscredits
+    {Asiakirjan luontiskriptit}
+    {Tietueiden tekijänoikeudet kuuluvat \oeismark{}-tietokannalle. Noudata voimassa olevaa lainsäädäntöä.}
+    {\oeismark{}-tietokannan oikeudelliset asiakirjat}
+    {Lukujonot}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

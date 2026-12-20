@@ -46,7 +46,7 @@ Install [uv](https://docs.astral.sh/uv/), GNU Make, and a TeX distribution with 
     make <lang>
     ```
 
-    to generate PDF documents in the specified language, See `Makefile` for optional values of `lang`.
+    to generate PDF documents in the specified language, Run `make languages` to get all supported languages.
 
 ## Advanced usage
 

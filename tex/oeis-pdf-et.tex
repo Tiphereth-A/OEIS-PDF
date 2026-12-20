@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Register}
+\oeistranslationwarning{Hoiatus}{See juhend on masintõlge ja võib sisaldada vigu.}
+
+Dokument sisaldab valikut jadadest, mille allikas on \oeissource{}.
+
+\paragraph{Järjestamine}
+Algse jada algusest nullid eemaldades saame jada \(a\). Kui eemaldame seejärel jada \(a\) algusest ühed, saame jada \(b\). Võrdleme järjestusvõtmeid alltoodud järjekorras.
+
+\oeiskeys
+    {Jada \(b\) leksikograafilises järjestuses}
+    {\(c_1\) ehk ühtede arv jada \(a\) alguses}
+    {\(c_0\) ehk nullide arv algse jada alguses}
+    {OEIS-i number (JSON-i väli \texttt{number}, mitte \texttt{id})}
+
+Mõlemal sammul lõpetame loendamise esimese erineva väärtuse juures.
+\oeisexamples
+
+\paragraph{Kirje vorming}
+\oeisformat{OEIS-i nr}{Nihe}{Kirjeldus}{Valem}
+
+Kui \(c_0\) või \(c_1\) on null, jääb vastav koht tühjaks. Kui mõlemad on nullid, jätame ära looksulud koos sisuga.
+
+Jada \(b\) järjestikused võrdsed liikmed moodustavad rühma. Näitame ainult esimest 10 rühma. Koolonile järgnev arv näitab rühma liikmete arvu.
+
+\oeiscompression
+
+Valemite alguses sageli esinevad avaldised asendame järgmiste sümbolitega.
+\oeisformulas
+
+\oeiscredits
+    {Dokumendi loomise skriptid}
+    {Kirjete autoriõigused kuuluvad \oeismark{}-ile. Palun järgige kehtivaid seadusi.}
+    {\oeismark{}-i õigusdokumendid}
+    {Jadad}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Índice}
+\oeistranslationwarning{Aviso}{Este guia foi traduzido automaticamente e pode conter erros.}
+
+Este documento reúne uma seleção de sucessões de \oeissource{}.
+
+\paragraph{Ordenação}
+Retire os zeros iniciais da sucessão original para obter \(a\). De seguida, retire os termos iguais a \(1\) no início de \(a\) para obter \(b\). Aplique os critérios de ordenação pela ordem indicada.
+
+\oeiskeys
+    {A sucessão \(b\), por ordem lexicográfica}
+    {\(c_1\), o número de termos iguais a \(1\) no início de \(a\)}
+    {\(c_0\), o número de zeros no início da sucessão original}
+    {O número da OEIS (o campo \texttt{number} do ficheiro JSON, distinto de \texttt{id})}
+
+Em cada passo, pare de contar quando encontrar o primeiro valor diferente.
+\oeisexamples
+
+\paragraph{Formato}
+\oeisformat{N.º OEIS}{Deslocamento}{Descrição}{Fórmula}
+
+Se \(c_0\) ou \(c_1\) for zero, o respetivo espaço fica em branco. Se ambos forem zero, omitem-se as chavetas e o seu conteúdo.
+
+Os termos consecutivos iguais de \(b\) formam um grupo. Apresentam-se apenas os primeiros 10 grupos. O número a seguir aos dois pontos indica a dimensão do grupo.
+
+\oeiscompression
+
+Os símbolos seguintes substituem expressões frequentes no início das fórmulas.
+\oeisformulas
+
+\oeiscredits
+    {Scripts de geração}
+    {Os direitos de autor das entradas pertencem à \oeismark{}. Respeite a legislação em vigor.}
+    {Documentos legais da \oeismark{}}
+    {Sucessões}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

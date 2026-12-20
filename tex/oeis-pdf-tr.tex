@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Dizin}
+\oeistranslationwarning{Uyarı}{Bu kılavuz makine çevirisiyle hazırlanmıştır ve hatalar içerebilir.}
+
+Bu belge \oeissource{} kaynağından seçilen bazı dizileri içerir.
+
+\paragraph{Sıralama}
+Özgün dizinin başındaki sıfırları çıkararak \(a\) dizisini elde ederiz. Ardından \(a\) dizisinin başındaki birleri çıkararak \(b\) dizisini elde ederiz. Sıralama anahtarlarını aşağıdaki sırayla karşılaştırırız.
+
+\oeiskeys
+    {Sözlük sırasına göre \(b\) dizisi}
+    {\(c_1\), \(a\) dizisinin başındaki birlerin sayısı}
+    {\(c_0\), özgün dizinin başındaki sıfırların sayısı}
+    {OEIS numarası (JSON verisindeki \texttt{id} alanı değil, \texttt{number} alanı)}
+
+Her adımda ilk farklı değere ulaştığımızda saymayı bırakırız.
+\oeisexamples
+
+\paragraph{Kayıt biçimi}
+\oeisformat{OEIS no.}{Kaydırma}{Açıklama}{Formül}
+
+\(c_0\) veya \(c_1\) sıfırsa ilgili yer boş bırakılır. İkisi de sıfırsa süslü ayraçlar ve içindekiler gösterilmez.
+
+\(b\) dizisinde art arda gelen eşit terimler bir grup oluşturur. Yalnızca ilk 10 grup gösterilir. İki noktadan sonraki sayı gruptaki terim sayısını belirtir.
+
+\oeiscompression
+
+Aşağıdaki simgeler formüllerin başında sık kullanılan ifadelerin yerini alır.
+\oeisformulas
+
+\oeiscredits
+    {Belge oluşturma betikleri}
+    {Kayıtların telif hakları \oeismark{} kuruluşuna aittir. Lütfen ilgili yasalara uyun.}
+    {\oeismark{} yasal belgeleri}
+    {Diziler}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

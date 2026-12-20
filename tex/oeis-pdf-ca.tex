@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Índex}
+\oeistranslationwarning{Avís}{Aquesta guia s’ha traduït automàticament i pot contenir errors.}
+
+Aquest document recull una selecció de successions de \oeissource{}.
+
+\paragraph{Ordenació}
+Traiem els zeros inicials de la successió original per obtenir \(a\). Després traiem els uns inicials de \(a\) per obtenir \(b\). Comparem les claus d’ordenació en l’ordre indicat.
+
+\oeiskeys
+    {La successió \(b\), en ordre lexicogràfic}
+    {\(c_1\), el nombre d’uns inicials de \(a\)}
+    {\(c_0\), el nombre de zeros inicials de la successió original}
+    {El número de l’OEIS (el camp \texttt{number} del JSON, diferent de \texttt{id})}
+
+A cada pas deixem de comptar quan trobem el primer valor diferent.
+\oeisexamples
+
+\paragraph{Format}
+\oeisformat{Núm. OEIS}{Desplaçament}{Descripció}{Fórmula}
+
+Si \(c_0\) o \(c_1\) val zero, deixem buit l’espai corresponent. Si tots dos valen zero, ometem les claus i el contingut.
+
+Agrupem els termes consecutius iguals de \(b\) i mostrem només els 10 primers grups. El nombre que segueix els dos punts indica la mida del grup.
+
+\oeiscompression
+
+Els símbols següents substitueixen expressions habituals a l’inici de les fórmules.
+\oeisformulas
+
+\oeiscredits
+    {Scripts de generació}
+    {Els drets d’autor de les entrades pertanyen a l’\oeismark{}. Respecteu la legislació vigent.}
+    {Documents legals de l’\oeismark{}}
+    {Successions}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

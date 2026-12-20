@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Treguesi}
+\oeistranslationwarning{Kujdes}{Ky udhëzues është përkthyer automatikisht dhe mund të përmbajë gabime.}
+
+Ky dokument përmban një përzgjedhje vargjesh nga \oeissource{}.
+
+\paragraph{Renditja}
+Heqim zerot në fillim të vargut fillestar për të marrë \(a\). Më pas heqim njëshat në fillim të \(a\) për të marrë \(b\). I krahasojmë vargjet sipas kritereve të mëposhtme në rendin e dhënë.
+
+\oeiskeys
+    {Vargu \(b\) në rend leksikografik}
+    {\(c_1\), numri i njëshave në fillim të \(a\)}
+    {\(c_0\), numri i zerove në fillim të vargut fillestar}
+    {Numri në OEIS (fusha \texttt{number} në JSON, jo \texttt{id})}
+
+Në çdo hap ndalojmë së numëruari sapo hasim një vlerë të ndryshme.
+\oeisexamples
+
+\paragraph{Formati}
+\oeisformat{Nr. OEIS}{Zhvendosja}{Përshkrimi}{Formula}
+
+Nëse \(c_0\) ose \(c_1\) është zero, vendi përkatës lihet bosh. Nëse të dy janë zero, hiqen kllapat gjarpërore dhe përmbajtja e tyre.
+
+Kufizat e njëpasnjëshme të barabarta të \(b\) formojnë një grup. Shfaqen vetëm 10 grupet e para. Numri pas dy pikave tregon sa kufiza ka grupi.
+
+\oeiscompression
+
+Simbolet e mëposhtme zëvendësojnë shprehje të zakonshme në fillim të formulave.
+\oeisformulas
+
+\oeiscredits
+    {Skriptet për krijimin e dokumentit}
+    {Të drejtat e autorit për zërat i përkasin \oeismark{}. Ju lutemi respektoni ligjet në fuqi.}
+    {Dokumentet ligjore të \oeismark{}}
+    {Vargjet}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

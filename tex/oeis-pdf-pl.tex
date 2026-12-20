@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Indeks}
+\oeistranslationwarning{Uwaga}{Ten przewodnik przetłumaczono maszynowo i może on zawierać błędy.}
+
+Ten dokument zawiera wybór ciągów z \oeissource{}.
+
+\paragraph{Sortowanie}
+Usuwamy początkowe zera z pierwotnego ciągu i otrzymujemy \(a\). Następnie usuwamy początkowe jedynki z \(a\) i otrzymujemy \(b\). Porównujemy klucze sortowania w podanej kolejności.
+
+\oeiskeys
+    {Ciąg \(b\) w porządku leksykograficznym}
+    {\(c_1\), liczba początkowych jedynek w \(a\)}
+    {\(c_0\), liczba początkowych zer w pierwotnym ciągu}
+    {Numer w OEIS (pole \texttt{number} w pliku JSON, a nie \texttt{id})}
+
+Na każdym etapie kończymy liczenie, gdy napotkamy pierwszą inną wartość.
+\oeisexamples
+
+\paragraph{Format wpisu}
+\oeisformat{Numer OEIS}{Przesunięcie}{Opis}{Wzór}
+
+Jeśli \(c_0\) lub \(c_1\) wynosi zero, odpowiednie miejsce pozostaje puste. Jeśli obie liczby są równe zeru, pomijamy nawiasy klamrowe wraz z zawartością.
+
+Kolejne równe wyrazy ciągu \(b\) tworzą grupę. Pokazujemy tylko pierwszych 10 grup. Liczba po dwukropku określa liczbę wyrazów w grupie.
+
+\oeiscompression
+
+Poniższe symbole zastępują częste wyrażenia na początku wzorów.
+\oeisformulas
+
+\oeiscredits
+    {Skrypty do tworzenia dokumentu}
+    {Prawa autorskie do wpisów należą do \oeismark{}. Prosimy o przestrzeganie obowiązujących przepisów.}
+    {Dokumenty prawne \oeismark{}}
+    {Ciągi}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

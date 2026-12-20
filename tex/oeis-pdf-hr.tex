@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Kazalo}
+\oeistranslationwarning{Upozorenje}{Ovaj je vodič strojno preveden i može sadržavati pogreške.}
+
+Ovaj dokument sadrži izbor nizova iz \oeissource{}.
+
+\paragraph{Poredak nizova}
+Uklanjanjem početnih nula iz izvornog niza dobivamo \(a\). Zatim uklanjamo početne jedinice iz \(a\) i dobivamo \(b\). Nizove uspoređujemo prema sljedećim kriterijima navedenim redom.
+
+\oeiskeys
+    {Niz \(b\) u leksikografskom poretku}
+    {\(c_1\), broj početnih jedinica u \(a\)}
+    {\(c_0\), broj početnih nula u izvornom nizu}
+    {Broj u OEIS-u (polje \texttt{number} u JSON-u, a ne \texttt{id})}
+
+U svakom koraku prestajemo brojiti čim naiđemo na drukčiju vrijednost.
+\oeisexamples
+
+\paragraph{Oblik zapisa}
+\oeisformat{OEIS broj}{Pomak}{Opis}{Formula}
+
+Ako je \(c_0\) ili \(c_1\) nula, odgovarajuće mjesto ostaje prazno. Ako su oba broja nule, izostavljamo vitičaste zagrade i njihov sadržaj.
+
+Uzastopne jednake članove niza \(b\) spajamo u skupine. Prikazujemo samo prvih 10 skupina. Broj iza dvotočke označava broj članova u skupini.
+
+\oeiscompression
+
+Sljedeći simboli zamjenjuju česte izraze na početku formula.
+\oeisformulas
+
+\oeiscredits
+    {Skripte za izradu dokumenta}
+    {Autorska prava na zapise pripadaju \oeismark{}-u. Poštujte važeće zakone.}
+    {Pravni dokumenti \oeismark{}-a}
+    {Nizovi}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Kazalo}
+\oeistranslationwarning{Opozorilo}{Ta vodnik je bil strojno preveden in lahko vsebuje napake.}
+
+Ta dokument vsebuje izbor zaporedij iz \oeissource{}.
+
+\paragraph{Razvrščanje}
+Iz prvotnega zaporedja odstranimo začetne ničle, da dobimo \(a\). Nato iz \(a\) odstranimo začetne enice, da dobimo \(b\). Zaporedja primerjamo po naslednjih merilih v navedenem vrstnem redu.
+
+\oeiskeys
+    {Zaporedje \(b\) v leksikografskem vrstnem redu}
+    {\(c_1\), število začetnih enic v \(a\)}
+    {\(c_0\), število začetnih ničel v prvotnem zaporedju}
+    {Številka v OEIS (polje \texttt{number} v zapisu JSON, ne \texttt{id})}
+
+Pri vsakem koraku nehamo šteti, ko naletimo na prvo drugačno vrednost.
+\oeisexamples
+
+\paragraph{Oblika zapisa}
+\oeisformat{Številka OEIS}{Odmik}{Opis}{Formula}
+
+Če je \(c_0\) ali \(c_1\) enak nič, ostane njegovo mesto prazno. Če sta oba enaka nič, izpustimo zavita oklepaja in njuno vsebino.
+
+Zaporedne enake člene v \(b\) združimo v skupine in prikažemo samo prvih 10 skupin. Število za dvopičjem pove, koliko členov je v skupini.
+
+\oeiscompression
+
+Naslednji znaki nadomestijo pogoste izraze na začetku formul.
+\oeisformulas
+
+\oeiscredits
+    {Skripti za pripravo dokumenta}
+    {Avtorske pravice za zapise pripadajo \oeismark{}. Upoštevajte veljavno zakonodajo.}
+    {Pravni dokumenti \oeismark{}}
+    {Zaporedja}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

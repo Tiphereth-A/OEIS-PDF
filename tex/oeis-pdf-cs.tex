@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Rejstřík}
+\oeistranslationwarning{Upozornění}{Tato příručka byla přeložena strojově a může obsahovat chyby.}
+
+Tento dokument obsahuje výběr posloupností z \oeissource{}.
+
+\paragraph{Řazení}
+Odstraněním počátečních nul z původní posloupnosti získáme \(a\). Poté z \(a\) odstraníme počáteční jedničky a získáme \(b\). Při řazení porovnáváme následující klíče v uvedeném pořadí.
+
+\oeiskeys
+    {Posloupnost \(b\) v lexikografickém pořadí}
+    {\(c_1\), počet počátečních jedniček v \(a\)}
+    {\(c_0\), počet počátečních nul v původní posloupnosti}
+    {Číslo v OEIS (pole \texttt{number} v JSON, nikoli \texttt{id})}
+
+V každém kroku přestaneme počítat, jakmile narazíme na jinou hodnotu.
+\oeisexamples
+
+\paragraph{Formát záznamu}
+\oeisformat{Číslo OEIS}{Posun}{Popis}{Vzorec}
+
+Je-li \(c_0\) nebo \(c_1\) rovno nule, zůstane příslušné místo prázdné. Jsou-li obě čísla nulová, vynecháme složené závorky i jejich obsah.
+
+Stejné po sobě jdoucí členy \(b\) tvoří skupinu. Zobrazujeme jen prvních 10 skupin. Číslo za dvojtečkou udává počet členů ve skupině.
+
+\oeiscompression
+
+Časté výrazy na začátku vzorců nahrazujeme těmito symboly.
+\oeisformulas
+
+\oeiscredits
+    {Skripty pro vytvoření dokumentu}
+    {Autorská práva k záznamům náležejí \oeismark{}. Dodržujte platné právní předpisy.}
+    {Právní dokumenty \oeismark{}}
+    {Posloupnosti}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

@@ -1,0 +1,44 @@
+\documentclass{oeiscommon}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=HaranoAjiMincho-Bold.otf,AutoFakeSlant]{HaranoAjiMincho-Regular.otf}
+\setCJKmonofont{HaranoAjiMincho-Regular.otf}
+
+\begin{document}
+\begin{oeisguide}{索引}
+\oeistranslationwarning{ご注意}{このガイドは機械翻訳によるもので、誤りが含まれる場合があります。}
+
+本書は \oeissource に掲載されている数列の一部を収録しています。
+
+\paragraph{数列の並び順}
+元の数列の先頭に連続して現れる \(0\) を取り除いた数列を \(a\) とします。次に、\(a\) の先頭に連続して現れる \(1\) を取り除いた数列を \(b\) とします。以下の順に比較して数列を並べます。
+
+\oeiskeys
+    {数列 \(b\)（辞書順）}
+    {\(a\) の先頭に連続して現れる \(1\) の個数 \(c_1\)}
+    {元の数列の先頭に連続して現れる \(0\) の個数 \(c_0\)}
+    {OEIS の番号（JSON の \texttt{id} ではなく \texttt{number}）}
+
+各段階で異なる値が現れたところで数えるのをやめます。
+\oeisexamples
+
+\paragraph{各項目の書式}
+\oeisformat{OEIS 番号}{オフセット}{説明}{式}
+
+\(c_0\) または \(c_1\) が \(0\) の場合はその欄を空けます。両方とも \(0\) の場合は波括弧ごと省略します。
+
+\(b\) で同じ値が連続する項を一組にまとめ、最初の 10 組だけを表示します。コロンの後の数はその組の項数です。
+
+\oeiscompression
+
+式の冒頭にある次の表現を記号で置き換えます。
+\oeisformulas
+
+\oeiscredits
+    {生成スクリプト}
+    {\textbf{著作権について} 数列の各項目の著作権は \oeismark{} に帰属します。関連法令を遵守してください。}
+    {\oeismark{} の法的文書}
+    {数列一覧}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

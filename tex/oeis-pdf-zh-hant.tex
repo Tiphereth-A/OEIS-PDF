@@ -1,0 +1,42 @@
+\documentclass{oeiscommon}
+\usepackage{ctex}
+
+\begin{document}
+\begin{oeisguide}{索引}
+\oeistranslationwarning{注意}{本指南採用機器翻譯，內容可能有誤。}
+
+本文件收錄了 \oeissource 中的部分數列。
+
+\paragraph{排序方式}
+刪去原數列開頭連續的 \(0\)，得到數列 \(a\)。再刪去 \(a\) 開頭連續的 \(1\)，得到數列 \(b\)。排序時依序比較下列各項。
+
+\oeiskeys
+    {數列 \(b\)（依字典順序比較）}
+    {\(a\) 開頭連續的 \(1\) 的個數 \(c_1\)}
+    {原數列開頭連續的 \(0\) 的個數 \(c_0\)}
+    {OEIS 編號（JSON 中的 \texttt{number} 欄位，而非 \texttt{id}）}
+
+每一步只計算從首項開始連續出現的相同數字。
+\oeisexamples
+
+\paragraph{條目格式}
+\oeisformat{OEIS 編號}{偏移量}{說明}{公式}
+
+若 \(c_0\) 或 \(c_1\) 為 \(0\)，則對應的位置留空。若兩者皆為 \(0\)，則省略整組大括號及其內容。
+
+將 \(b\) 中連續相同的項合為一組，只保留前 10 組。冒號後的數字表示該組的項數。
+
+\oeiscompression
+
+公式開頭的常見寫法以下列符號表示。
+\oeisformulas
+
+\oeiscredits
+    {產生文件的程式碼}
+    {\textbf{著作權聲明} 數列條目的著作權歸 \oeismark{} 所有，請遵守相關法律。}
+    {\oeismark{} 相關法律文件}
+    {數列正文}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

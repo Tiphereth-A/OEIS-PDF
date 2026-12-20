@@ -1,0 +1,42 @@
+\documentclass{oeiscommon}
+\oeisfont[BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,BoldItalicFont=cmunbi.otf]{cmunrm.otf}
+
+\begin{document}
+\begin{oeisguide}{Chỉ mục}
+\oeistranslationwarning{Cảnh báo}{Hướng dẫn này được dịch tự động và có thể có sai sót.}
+
+Tài liệu này tập hợp một số dãy số chọn lọc từ \oeissource{}.
+
+\paragraph{Thứ tự sắp xếp}
+Bỏ các số \(0\) liên tiếp ở đầu dãy ban đầu để thu được \(a\). Tiếp theo, bỏ các số \(1\) liên tiếp ở đầu \(a\) để thu được \(b\). So sánh các khóa theo thứ tự dưới đây.
+
+\oeiskeys
+    {Dãy \(b\) theo thứ tự từ điển}
+    {\(c_1\), số lượng số \(1\) liên tiếp ở đầu \(a\)}
+    {\(c_0\), số lượng số \(0\) liên tiếp ở đầu dãy ban đầu}
+    {Số hiệu OEIS (trường \texttt{number} trong JSON, khác với trường \texttt{id})}
+
+Ở mỗi bước, dừng đếm khi gặp giá trị khác đầu tiên.
+\oeisexamples
+
+\paragraph{Định dạng}
+\oeisformat{Mã OEIS}{Độ lệch}{Mô tả}{Công thức}
+
+Nếu \(c_0\) hoặc \(c_1\) bằng không thì để trống vị trí tương ứng. Nếu cả hai đều bằng không thì bỏ cặp ngoặc nhọn và nội dung bên trong.
+
+Gộp các số hạng liên tiếp bằng nhau trong \(b\) thành từng nhóm và chỉ hiển thị 10 nhóm đầu tiên. Số sau dấu hai chấm cho biết số lượng số hạng trong nhóm.
+
+\oeiscompression
+
+Các ký hiệu dưới đây thay thế những cụm thường gặp ở đầu công thức.
+\oeisformulas
+
+\oeiscredits
+    {Mã lệnh tạo tài liệu}
+    {Bản quyền các mục thuộc về \oeismark{}. Vui lòng tuân thủ pháp luật hiện hành.}
+    {Văn bản pháp lý của \oeismark{}}
+    {Các dãy số}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

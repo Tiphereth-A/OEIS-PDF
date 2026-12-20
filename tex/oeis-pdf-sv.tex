@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Register}
+\oeistranslationwarning{Observera}{Den här guiden är maskinöversatt och kan innehålla fel.}
+
+Det här dokumentet innehåller ett urval av talföljder från \oeissource.
+
+\paragraph{Sortering}
+Ta bort inledande nollor i den ursprungliga talföljden för att få \(a\). Ta sedan bort inledande ettor i \(a\) för att få \(b\). Jämför sorteringsnycklarna i följande ordning.
+
+\oeiskeys
+    {Talföljden \(b\) i lexikografisk ordning}
+    {\(c_1\), antalet inledande ettor i \(a\)}
+    {\(c_0\), antalet inledande nollor i den ursprungliga talföljden}
+    {OEIS-numret (JSON-fältet \texttt{number}, inte \texttt{id})}
+
+I varje steg slutar man räkna vid det första avvikande värdet.
+\oeisexamples
+
+\paragraph{Postens format}
+\oeisformat{OEIS-nr}{Förskjutning}{Beskrivning}{Formel}
+
+Om \(c_0\) eller \(c_1\) är noll lämnas platsen tom. Om båda är noll utelämnas klammerparenteserna och deras innehåll.
+
+Lika tal som står intill varandra i \(b\) bildar en grupp. Bara de första 10 grupperna visas. Talet efter kolon anger gruppens storlek.
+
+\oeiscompression
+
+Följande symboler ersätter vanliga uttryck i början av formler.
+\oeisformulas
+
+\oeiscredits
+    {Skript för att skapa dokumentet}
+    {Upphovsrätten till posterna tillhör \oeismark{}. Följ gällande lagstiftning.}
+    {Juridiska dokument från \oeismark{}}
+    {Talföljder}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

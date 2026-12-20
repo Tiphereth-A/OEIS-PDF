@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Index des suites}
+\oeistranslationwarning{Avertissement}{Ce guide a été traduit automatiquement et peut contenir des erreurs.}
+
+Ce document rassemble une sélection de suites tirées de \oeissource.
+
+\paragraph{Ordre de classement}
+On retire les zéros en tête de la suite d’origine pour obtenir \(a\). On retire ensuite les \(1\) en tête de \(a\) pour obtenir \(b\). On compare les suites selon les critères suivants, dans l’ordre indiqué.
+
+\oeiskeys
+    {La suite \(b\), par ordre lexicographique}
+    {\(c_1\), le nombre de \(1\) en tête de \(a\)}
+    {\(c_0\), le nombre de zéros en tête de la suite d’origine}
+    {Le numéro OEIS (le champ \texttt{number} du fichier JSON, distinct de \texttt{id})}
+
+À chaque étape, on compte les termes depuis le début de la suite et on s’arrête dès que la valeur change.
+\oeisexamples
+
+\paragraph{Format}
+\oeisformat{Nº OEIS}{Décalage}{Description}{Formule}
+
+Si \(c_0\) ou \(c_1\) vaut \(0\), sa place reste vide. Si les deux valent \(0\), on omet les accolades et leur contenu.
+
+On regroupe les termes consécutifs identiques de \(b\) et on conserve les 10 premiers groupes. Le nombre après les deux-points indique la taille du groupe.
+
+\oeiscompression
+
+Les symboles suivants remplacent les expressions courantes en début de formule.
+\oeisformulas
+
+\oeiscredits
+    {Scripts de génération}
+    {\textbf{Droits d’auteur} Les droits sur les entrées appartiennent à l’\oeismark. Veuillez respecter la législation en vigueur.}
+    {Documents juridiques de l’\oeismark}
+    {Suites}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

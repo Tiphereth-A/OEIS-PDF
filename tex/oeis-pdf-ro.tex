@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Index}
+\oeistranslationwarning{Atenție}{Acest ghid a fost tradus automat și poate conține erori.}
+
+Acest document cuprinde o selecție de șiruri din \oeissource{}.
+
+\paragraph{Ordonare}
+Eliminăm zerourile de la începutul șirului inițial și obținem \(a\). Apoi eliminăm valorile \(1\) de la începutul lui \(a\) și obținem \(b\). Comparăm cheile de sortare în ordinea indicată.
+
+\oeiskeys
+    {Șirul \(b\), în ordine lexicografică}
+    {\(c_1\), numărul de valori \(1\) de la începutul lui \(a\)}
+    {\(c_0\), numărul de zerouri de la începutul șirului inițial}
+    {Numărul OEIS (câmpul \texttt{number} din JSON, diferit de \texttt{id})}
+
+La fiecare pas ne oprim din numărat la prima valoare diferită.
+\oeisexamples
+
+\paragraph{Format}
+\oeisformat{Număr OEIS}{Decalaj}{Descriere}{Formulă}
+
+Dacă \(c_0\) sau \(c_1\) este zero, locul său rămâne liber. Dacă ambele sunt zero, omitem acoladele și conținutul lor.
+
+Grupăm termenii consecutivi egali ai șirului \(b\) și afișăm doar primele 10 grupuri. Numărul de după cele două puncte indică mărimea grupului.
+
+\oeiscompression
+
+Următoarele simboluri înlocuiesc expresii frecvente la începutul formulelor.
+\oeisformulas
+
+\oeiscredits
+    {Scripturi de generare}
+    {Drepturile de autor asupra înregistrărilor aparțin \oeismark{}. Respectați legislația în vigoare.}
+    {Documente juridice ale \oeismark{}}
+    {Șiruri}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

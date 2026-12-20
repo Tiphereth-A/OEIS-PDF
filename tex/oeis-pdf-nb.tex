@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Register}
+\oeistranslationwarning{Merk}{Denne veiledningen er maskinoversatt og kan inneholde feil.}
+
+Dette dokumentet inneholder et utvalg av følger fra \oeissource.
+
+\paragraph{Sortering}
+Fjern nullene i starten av den opprinnelige følgen for å få \(a\). Fjern deretter ettallene i starten av \(a\) for å få \(b\). Sammenlign sorteringsnøklene i denne rekkefølgen.
+
+\oeiskeys
+    {Følgen \(b\) i leksikografisk rekkefølge}
+    {\(c_1\), antall ettall i starten av \(a\)}
+    {\(c_0\), antall nuller i starten av den opprinnelige følgen}
+    {OEIS-nummeret (JSON-feltet \texttt{number}, ikke \texttt{id})}
+
+Stopp tellingen ved den første avvikende verdien i hvert trinn.
+\oeisexamples
+
+\paragraph{Format}
+\oeisformat{OEIS-nr.}{Forskyvning}{Beskrivelse}{Formel}
+
+Hvis \(c_0\) eller \(c_1\) er null, står plassen tom. Hvis begge er null, utelates krøllparentesene og innholdet.
+
+Like ledd som står etter hverandre i \(b\), samles i grupper. Bare de første 10 gruppene vises. Tallet etter kolon angir antall ledd i gruppen.
+
+\oeiscompression
+
+Disse symbolene erstatter vanlige uttrykk i starten av formler.
+\oeisformulas
+
+\oeiscredits
+    {Skript for å lage dokumentet}
+    {Opphavsretten til oppføringene tilhører \oeismark{}. Følg gjeldende lovgivning.}
+    {Juridiske dokumenter fra \oeismark{}}
+    {Tallfølger}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

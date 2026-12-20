@@ -46,7 +46,7 @@
     make <lang>
     ```
 
-    来生成指定语言的 PDF 文档，`lang` 的可选值参见 `Makefile`。
+    来生成指定语言的 PDF 文档，运行 `make languages` 以获取所有支持的语言。
 
 ## 进阶使用
 

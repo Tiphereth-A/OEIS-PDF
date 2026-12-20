@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Register}
+\oeistranslationwarning{Bemærk}{Denne vejledning er maskinoversat og kan indeholde fejl.}
+
+Dette dokument indeholder et udvalg af følger fra \oeissource.
+
+\paragraph{Sortering}
+Fjern nullerne i begyndelsen af den oprindelige følge for at få \(a\). Fjern derefter ettallerne i begyndelsen af \(a\) for at få \(b\). Brug følgende sorteringsnøgler i den angivne rækkefølge.
+
+\oeiskeys
+    {Følgen \(b\) i leksikografisk orden}
+    {\(c_1\), antallet af indledende ettaller i \(a\)}
+    {\(c_0\), antallet af indledende nuller i den oprindelige følge}
+    {Nummeret i OEIS (feltet \texttt{number} i JSON, ikke \texttt{id})}
+
+I hvert trin stopper optællingen ved den første afvigende værdi.
+\oeisexamples
+
+\paragraph{Opslagets format}
+\oeisformat{OEIS-nr.}{Forskydning}{Beskrivelse}{Formel}
+
+Hvis \(c_0\) eller \(c_1\) er nul, står pladsen tom. Hvis begge er nul, udelades både de krøllede parenteser og indholdet.
+
+Ens led, der står lige efter hinanden i \(b\), samles i grupper. Kun de første 10 grupper vises. Tallet efter kolon angiver gruppens størrelse.
+
+\oeiscompression
+
+Disse symboler erstatter almindelige udtryk i begyndelsen af formler.
+\oeisformulas
+
+\oeiscredits
+    {Scripts til generering}
+    {Ophavsretten til opslagene tilhører \oeismark{}. Overhold gældende lovgivning.}
+    {Juridiske dokumenter fra \oeismark{}}
+    {Følger}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

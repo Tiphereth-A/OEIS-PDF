@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Register}
+\oeistranslationwarning{Waarschuwing}{Deze handleiding is automatisch vertaald en kan fouten bevatten.}
+
+Dit document bevat een selectie van rijen uit \oeissource.
+
+\paragraph{Sortering}
+Verwijder de nullen aan het begin van de oorspronkelijke rij om \(a\) te krijgen. Verwijder daarna de enen aan het begin van \(a\) om \(b\) te krijgen. Vergelijk de sorteersleutels in de aangegeven volgorde.
+
+\oeiskeys
+    {De rij \(b\) in lexicografische volgorde}
+    {\(c_1\), het aantal enen aan het begin van \(a\)}
+    {\(c_0\), het aantal nullen aan het begin van de oorspronkelijke rij}
+    {Het OEIS-nummer (het JSON-veld \texttt{number}, niet \texttt{id})}
+
+Stop bij elke stap met tellen zodra een andere waarde verschijnt.
+\oeisexamples
+
+\paragraph{Opbouw}
+\oeisformat{OEIS-nr.}{Verschuiving}{Beschrijving}{Formule}
+
+Als \(c_0\) of \(c_1\) nul is, blijft die plaats leeg. Als beide nul zijn, vervallen de accolades en hun inhoud.
+
+Gelijke opeenvolgende termen in \(b\) vormen een groep. Alleen de eerste 10 groepen worden getoond. Het getal na de dubbele punt geeft de groepsgrootte aan.
+
+\oeiscompression
+
+Deze symbolen vervangen veelgebruikte uitdrukkingen aan het begin van formules.
+\oeisformulas
+
+\oeiscredits
+    {Scripts voor het maken van dit document}
+    {Het auteursrecht op de vermeldingen berust bij \oeismark{}. Houd u aan de geldende wetgeving.}
+    {Juridische documenten van \oeismark{}}
+    {Rijen}
+\end{oeisguide}
+
+\oeisbody
+\end{document}

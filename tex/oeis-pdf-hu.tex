@@ -1,0 +1,41 @@
+\documentclass{oeiscommon}
+
+\begin{document}
+\begin{oeisguide}{Mutató}
+\oeistranslationwarning{Figyelem}{Ez az útmutató gépi fordítással készült, ezért hibákat tartalmazhat.}
+
+Ez a dokumentum az \oeissource{} sorozataiból közöl válogatást.
+
+\paragraph{Rendezés}
+Az eredeti sorozat elejéről a nullákat elhagyva kapjuk az \(a\) sorozatot. Az \(a\) elejéről az egyeseket elhagyva kapjuk a \(b\) sorozatot. A rendezési kulcsokat az alábbi sorrendben hasonlítjuk össze.
+
+\oeiskeys
+    {A \(b\) sorozat lexikografikus sorrendben}
+    {\(c_1\), az \(a\) elején álló egyesek száma}
+    {\(c_0\), az eredeti sorozat elején álló nullák száma}
+    {Az OEIS sorszáma (a JSON-adatok \texttt{number} mezője, nem az \texttt{id})}
+
+Mindkét lépésben az első eltérő értéknél állunk meg a számolással.
+\oeisexamples
+
+\paragraph{Felépítés}
+\oeisformat{OEIS-szám}{Eltolás}{Leírás}{Képlet}
+
+Ha \(c_0\) vagy \(c_1\) nulla, a helye üresen marad. Ha mindkettő nulla, a kapcsos zárójelek és tartalmuk is elmaradnak.
+
+A \(b\) egymást követő azonos tagjait csoportosítjuk, és csak az első 10 csoportot jelenítjük meg. A kettőspont utáni szám a csoport elemszáma.
+
+\oeiscompression
+
+A képletek elején gyakori kifejezéseket a következő jelek helyettesítik.
+\oeisformulas
+
+\oeiscredits
+    {A dokumentumot előállító programok}
+    {A bejegyzések szerzői jogai az \oeismark{}-t illetik. Kérjük, tartsa be a vonatkozó jogszabályokat.}
+    {Az \oeismark{} jogi dokumentumai}
+    {Sorozatok}
+\end{oeisguide}
+
+\oeisbody
+\end{document}
