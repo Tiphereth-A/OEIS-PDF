@@ -8,6 +8,7 @@ import click
 import coloredlogs
 from libs.decorator import withlog
 from libs.CommandGenerator import CommandGenerator
+from libs.typst import write_typst
 
 
 @click.group()
@@ -37,14 +38,15 @@ def cli(level: str):
 
 
 @cli.command('gen')
+@click.option('--format', 'output_format', type=click.Choice(['tex', 'typst']), default='tex', show_default=True)
 @click.option('-o', '--out', type=click.Path(exists=True, file_okay=False, path_type=Path),
-              default='tex', help='Output folder, default "tex"')
+              help='Output folder, defaults to the selected format.')
 @click.argument('data', default='data/detail', type=click.Path(exists=True, file_okay=False, path_type=Path))
-def _gen_tex_commands(out, data):
-    """Generate LaTeX commands"""
+def _gen_commands(output_format, out, data):
+    """Generate LaTeX commands or Typst documents and sequence data."""
 
     @withlog
-    def gen_tex_commands(_out_folder: Path, _data_folder: Path, **kwargs):
+    def gen_commands(_out_folder: Path, _data_folder: Path, **kwargs):
         commands = []
         for path in _data_folder.rglob('*.json'):
             if path.is_file():
@@ -52,10 +54,13 @@ def _gen_tex_commands(out, data):
                     commands.append(CommandGenerator(path.stem, json.load(source)))
 
         commands.sort()
+        if output_format == 'typst':
+            write_typst(_out_folder, commands)
+            return
         with click.open_file(_out_folder / 'oeis.tex', 'w', encoding='utf-8', atomic=True) as output:
             output.writelines(command.str_tex() + '\n\n' for command in commands)
 
-    gen_tex_commands(out, data)
+    gen_commands(out or Path(output_format), data)
 
 
 if __name__ == '__main__':

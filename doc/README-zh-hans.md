@@ -10,7 +10,7 @@
 
 ## 基本使用
 
-请安装 [uv](https://docs.astral.sh/uv/)、GNU Make 和包含 `latexmk` 与 XeLaTeX 的 TeX 发行版。Makefile 通过 `uv run --locked` 自动配置 Python 3.10 或更高版本的环境，并根据 `uv.lock` 安装依赖。若需提前准备环境，可在仓库根目录运行 `uv sync --locked`。
+请安装 [uv](https://docs.astral.sh/uv/)、GNU Make，并选择安装 [Typst 命令行工具](https://typst.app/open-source/) 或包含 `latexmk` 与 XeLaTeX 的 TeX 发行版。Makefile 通过 `uv run --locked` 自动配置 Python 3.10 或更高版本的环境，并根据 `uv.lock` 安装依赖。若需提前准备环境，可在仓库根目录运行 `uv sync --locked`。
 
 1. 将需要用于生成的数列内容以 JSON 格式存放于 `data\detail` 文件夹中。文件名称为数列 ID，内容格式与 OEIS 网站提供的 JSON 相同。
 
@@ -33,13 +33,15 @@
     
     </details>
 
-2. 运行：
-
+2. 构建 PDF
+    
+    如果用 LaTeX，运行
+    
     ```sh
     make
     ```
 
-    来生成所有语言的 PDF 文档，或运行：
+    来生成所有语言的 PDF 文档，或运行
 
     ```sh
     make gentex
@@ -48,11 +50,26 @@
 
     来生成指定语言的 PDF 文档，运行 `make languages` 以获取所有支持的语言。
 
+    如果用 Typst，运行
+    
+    ```sh
+    make typst
+    ```
+
+    来生成所有语言的 PDF 文档，或运行
+
+    ```sh
+    make typst-<lang>
+    ```
+
+    来生成指定语言的 PDF 文档。
+
 ## 进阶使用
 
-`filter.py` 用于筛选数列数据，`tex-gen.py` 用于生成 `tex/oeis.tex`。运行以下命令可查看各脚本的子命令和选项。
+`filter.py` 用于筛选数列数据，`gen.py` 用于生成 `tex/oeis.tex`。运行以下命令可查看各脚本的子命令和选项。
 
 ```sh
 uv run --locked filter.py --help
-uv run --locked tex-gen.py --help
+uv run --locked gen.py gen --help
+uv run --locked gen.py gen --format typst
 ```

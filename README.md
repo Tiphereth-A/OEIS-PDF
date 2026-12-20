@@ -10,7 +10,7 @@ Demo: <https://github.com/Tiphereth-A/OEIS-PDF/releases>
 
 ## Basic usage
 
-Install [uv](https://docs.astral.sh/uv/), GNU Make, and a TeX distribution with `latexmk` and XeLaTeX. The Makefile uses `uv run --locked` to set up Python 3.10 or later and install the dependencies from `uv.lock`. To prepare the environment in advance, run `uv sync --locked` from the repository root.
+Install [uv](https://docs.astral.sh/uv/), GNU Make, and either the [Typst CLI](https://typst.app/open-source/) or a TeX distribution with `latexmk` and XeLaTeX. The Makefile uses `uv run --locked` to set up Python 3.10 or later and install the dependencies from `uv.lock`. To prepare the environment in advance, run `uv sync --locked` from the repository root.
 
 1. List the content to be included in the documents in JSON format in the `data\detail` folder. The file name is ID of the sequence, and the content format is the same as JSON provided on the OEIS website.
 
@@ -33,8 +33,10 @@ Install [uv](https://docs.astral.sh/uv/), GNU Make, and a TeX distribution with 
     
     </details>
 
-2. Run:
-
+2. Build PDF
+    
+    If you use LaTeX, run
+    
     ```sh
     make
     ```
@@ -48,11 +50,26 @@ Install [uv](https://docs.astral.sh/uv/), GNU Make, and a TeX distribution with 
 
     to generate PDF documents in the specified language, Run `make languages` to get all supported languages.
 
+    If you use Typst, run
+    
+    ```sh
+    make typst
+    ```
+
+    to generate PDF documents in all languages, or run:
+
+    ```sh
+    make typst-<lang>
+    ```
+
+    to generate PDF documents in the specified language.
+
 ## Advanced usage
 
-`filter.py` filters the sequence data and `tex-gen.py` generates `tex/oeis.tex`. Run either script with `--help` to see its commands and options.
+`filter.py` filters the sequence data and `gen.py` generates `tex/oeis.tex`. Run either script with `--help` to see its commands and options.
 
 ```sh
 uv run --locked filter.py --help
-uv run --locked tex-gen.py --help
+uv run --locked gen.py gen --help
+uv run --locked gen.py gen --format typst
 ```

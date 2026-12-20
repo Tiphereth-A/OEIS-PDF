@@ -1,4 +1,5 @@
 import re
+from itertools import groupby, islice
 
 RE_BRACKET_NEEDS_LSTRIP = re.compile(r'\s+([(\[{])')
 RE_BRACKET_NEEDS_RSTRIP = re.compile(r'([)\]}])\s+')
@@ -86,44 +87,38 @@ class CommandGenerator:
             r' \(\backslash\) '.join(rf' \seqsplit{{{__f(part3)}}} ' for part3 in part2.split('\\')) for part2 in
             part1.split('~')) for part1 in formula.split('^')).split()))
 
-    def __seq_data(self) -> str:
-        result: str = rf"\{{{str(self.cnt0) if self.cnt0 else ''},{str(self.cnt1) if self.cnt1 else ''}\}}" if self.cnt0 or self.cnt1 else ''
-        __data: list[int] = self.data
-        __cnt: int = 0
-        while __data:
-            if len(__data) < 2 or __data[0] != __data[1]:
-                result += f',{__data[0]}'
-                __data = __data[1:]
-                __cnt += 1
-                if __cnt >= 10:
-                    break
+    def terms(self) -> str:
+        groups = []
+        if self.cnt0 or self.cnt1:
+            groups.append(f"{{{self.cnt0 or ''},{self.cnt1 or ''}}}")
+        for term, run in islice(groupby(self.data), 10):
+            count = sum(1 for _ in run)
+            groups.append(f'{term}:{count}' if count > 1 else str(term))
+        return ','.join(groups)
 
-                if __data:
-                    continue
-                else:
-                    break
+    def formula_groups(self):
+        return (
+            (r'\ddagger', '‡', self.formula_an),
+            (r'\circlearrowleft', '↺', self.formula_rec),
+            (r'\flat', '♭', self.formula_gf),
+            (r'\natural', '♮', self.formula_egf),
+            (r'\diamond', '⋄', self.formula_dgf),
+            (r'\dagger', '†', self.formula),
+        )
 
-            __idx: int = __data.index(
-                next(filter(lambda x: x != __data[0], __data), __data[-1]))
-            if not __idx:
-                __idx = len(__data)
-
-            result += f',{__data[0]}:{__idx}' if __idx > 1 else f',{__data[0]}'
-            __data = __data[__idx:]
-            __cnt += 1
-            if __cnt >= 10:
-                break
-
-        return rf"\seqsplit{{{result.strip(',')}}}"
+    def typst_entry(self) -> dict:
+        # Pass strings as JSON data, never as executable Typst markup.
+        return {
+            'id': self.id, 'offset': self.offset, 'terms': self.terms(), 'name': self.name,
+            'formulas': [(symbol, formula) for _, symbol, group in self.formula_groups()
+                         for formula in group],
+        }
 
     def str_tex(self) -> str:
+        terms = self.terms().replace('{', r'\{').replace('}', r'\}')
         return ' '.join([rf'\textbf{{{self.id}}}\index{{{self.id}}}' + (rf'\(\langle {self.offset}\rangle\)' if self.offset else ''),
-                         rf'{{\ttfamily {self.__seq_data()}}}',
+                         rf'{{\ttfamily \seqsplit{{{terms}}}}}',
                          rf'\textit{{{self.__plain_text(self.name)}}}'] +
-                        [rf'\(\ddagger\) {self.__plain_text(i)}' for i in self.formula_an] +
-                        [rf'\(\circlearrowleft\) {self.__plain_text(i)}' for i in self.formula_rec] +
-                        [rf'\(\flat\) {self.__plain_text(i)}' for i in self.formula_gf] +
-                        [rf'\(\natural\) {self.__plain_text(i)}' for i in self.formula_egf] +
-                        [rf'\(\diamond\) {self.__plain_text(i)}' for i in self.formula_dgf] +
-                        [rf'\(\dagger\) {self.__plain_text(i)}' for i in self.formula] +
+                        [rf'\({marker}\) {self.__plain_text(i)}'
+                         for marker, _, group in self.formula_groups() for i in group] +
                         [rf'\href{{\oeis {self.id}/}}{{\P}}'])
