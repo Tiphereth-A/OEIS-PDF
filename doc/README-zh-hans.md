@@ -1,6 +1,6 @@
 # OEIS-PDF
 
-![GitHub](https://img.shields.io/github/license/Tiphereth-A/OEIS-PDF)
+[![许可证：MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](../LICENSE)
 
 [English](../README.md)
 
