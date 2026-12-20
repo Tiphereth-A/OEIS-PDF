@@ -2,7 +2,8 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
-[简体中文](doc/README-zh-hans.md)
+[English](#oeis-pdf) · [العربية](doc/README-ar.md) · [Български](doc/README-bg.md) · [বাংলা](doc/README-bn.md) · [Català](doc/README-ca.md) · [Čeština](doc/README-cs.md) · [Cymraeg](doc/README-cy.md) · [Dansk](doc/README-da.md) · [Deutsch](doc/README-de.md) · [Ελληνικά](doc/README-el.md) · [Esperanto](doc/README-eo.md) · [Español](doc/README-es.md) · [Eesti](doc/README-et.md) · [فارسی](doc/README-fa.md) · [Suomi](doc/README-fi.md) · [Français](doc/README-fr.md) · [ગુજરાતી](doc/README-gu.md) · [עברית](doc/README-he.md) · [हिन्दी](doc/README-hi.md) · [Hrvatski](doc/README-hr.md) · [Magyar](doc/README-hu.md) · [Bahasa Indonesia](doc/README-id.md) · [Igbo](doc/README-ig.md) · [Italiano](doc/README-it.md) · [日本語](doc/README-ja.md) · [ಕನ್ನಡ](doc/README-kn.md) · [한국어](doc/README-ko.md) · [Lietuvių](doc/README-lt.md) · [मराठी](doc/README-mr.md) · [Norsk bokmål](doc/README-nb.md) · [Nederlands](doc/README-nl.md) · [Norsk nynorsk](doc/README-nn.md) · [Polski](doc/README-pl.md) · [Português (Brasil)](doc/README-pt-br.md) · [Português (Portugal)](doc/README-pt.md) · [Română](doc/README-ro.md) · [Русский](doc/README-ru.md) · [Slovenščina](doc/README-sl.md) · [Shqip](doc/README-sq.md) · [Српски](doc/README-sr.md) · [Svenska](doc/README-sv.md) · [தமிழ்](doc/README-ta.md) · [ไทย](doc/README-th.md) · [Tagalog](doc/README-tl.md) · [Türkçe](doc/README-tr.md) · [Українська](doc/README-uk.md) · [اردو](doc/README-ur.md) · [Tiếng Việt](doc/README-vi.md) · [简体中文](doc/README-zh-hans.md) · [繁體中文](doc/README-zh-hant.md)
+
 
 Scrpits for generating PDF document of some sequences from [The On-Line Encyclopedia of Integer Sequences® (OEIS®)](https://oeis.org/).
 

@@ -2,7 +2,7 @@
 
 [![许可证：MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](../LICENSE)
 
-[English](../README.md)
+[English](../README.md) · [العربية](README-ar.md) · [Български](README-bg.md) · [বাংলা](README-bn.md) · [Català](README-ca.md) · [Čeština](README-cs.md) · [Cymraeg](README-cy.md) · [Dansk](README-da.md) · [Deutsch](README-de.md) · [Ελληνικά](README-el.md) · [Esperanto](README-eo.md) · [Español](README-es.md) · [Eesti](README-et.md) · [فارسی](README-fa.md) · [Suomi](README-fi.md) · [Français](README-fr.md) · [ગુજરાતી](README-gu.md) · [עברית](README-he.md) · [हिन्दी](README-hi.md) · [Hrvatski](README-hr.md) · [Magyar](README-hu.md) · [Bahasa Indonesia](README-id.md) · [Igbo](README-ig.md) · [Italiano](README-it.md) · [日本語](README-ja.md) · [ಕನ್ನಡ](README-kn.md) · [한국어](README-ko.md) · [Lietuvių](README-lt.md) · [मराठी](README-mr.md) · [Norsk bokmål](README-nb.md) · [Nederlands](README-nl.md) · [Norsk nynorsk](README-nn.md) · [Polski](README-pl.md) · [Português (Brasil)](README-pt-br.md) · [Português (Portugal)](README-pt.md) · [Română](README-ro.md) · [Русский](README-ru.md) · [Slovenščina](README-sl.md) · [Shqip](README-sq.md) · [Српски](README-sr.md) · [Svenska](README-sv.md) · [தமிழ்](README-ta.md) · [ไทย](README-th.md) · [Tagalog](README-tl.md) · [Türkçe](README-tr.md) · [Українська](README-uk.md) · [اردو](README-ur.md) · [Tiếng Việt](README-vi.md) · [简体中文](README-zh-hans.md) · [繁體中文](README-zh-hant.md)
 
 由 [The On-Line Encyclopedia of Integer Sequences® (OEIS®)](https://oeis.org/) 的部分数列组成的 PDF 文档生成脚本。
 
@@ -10,7 +10,7 @@
 
 ## 基本使用
 
-请安装 [uv](https://docs.astral.sh/uv/)、GNU Make，并选择安装 [Typst 命令行工具](https://typst.app/open-source/) 或包含 `latexmk` 与 XeLaTeX 的 TeX 发行版。Makefile 通过 `uv run --locked` 自动配置 Python 3.10 或更高版本的环境，并根据 `uv.lock` 安装依赖。若需提前准备环境，可在仓库根目录运行 `uv sync --locked`。
+请安装 [uv](https://docs.astral.sh/uv/)、GNU Make，并选择安装 [Typst CLI](https://typst.app/open-source/) 或包含 `latexmk` 与 XeLaTeX 的 TeX 发行版。Makefile 通过 `uv run --locked` 自动配置 Python 3.10 或更高版本的环境，并根据 `uv.lock` 安装依赖。若需提前准备环境，可在仓库根目录运行 `uv sync --locked`。
 
 1. 将需要用于生成的数列内容以 JSON 格式存放于 `data\detail` 文件夹中。文件名称为数列 ID，内容格式与 OEIS 网站提供的 JSON 相同。
 
